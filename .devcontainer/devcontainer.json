@@ -1,0 +1,38 @@
+
+{
+  "name": "Hylomorphic Dev Environment",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  
+  "features": {
+    // Installs the Haskell toolchain with Stack enabled
+    "ghcr.io/devcontainers-extra/features/haskell:2": {
+      "version": "latest"
+    },
+    // Spins up a lightweight web-viewable desktop for the Gloss GUI
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "vncpassword",
+      "webPort": 6080
+    }
+  },
+
+  // Install Linux graphic libraries needed by Gloss/GLUT on container creation
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y freeglut3-dev libgl1-mesa-dev libglu1-mesa-dev",
+
+  // Ensure the internal NoVNC port is exposed to the browser
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": {
+      "label": "Hylomorphic GUI Canvas",
+      "onAutoForward": "openPreview"
+    }
+  },
+
+  // Pre-install the Haskell IDE extensions inside the Codespace browser window
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "haskell.haskell"
+      ]
+    }
+  }
+}
