@@ -1,7 +1,7 @@
 
 {
   "name": "Hylomorphic Dev Environment",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+    "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
   
   "features": {
     // Installs the Haskell toolchain with Stack enabled
