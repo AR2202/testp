@@ -16,8 +16,8 @@
   },
 
   // Install Linux graphic libraries needed by Gloss/GLUT on container creation
-  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y freeglut3-dev libgl1-mesa-dev libglu1-mesa-dev",
-
+ 
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y freeglut3-dev libgl1-mesa-dev libglu1-mesa-dev libgmp-dev",
   // Ensure the internal NoVNC port is exposed to the browser
   "forwardPorts": [6080],
   "portsAttributes": {
